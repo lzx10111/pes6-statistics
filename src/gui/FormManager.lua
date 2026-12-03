@@ -131,6 +131,10 @@ function FormManager:setupTrayIcon()
     self.trayIcon = tray
     self.trayIcon.Hint = "PES6 Match Connector"
 
+    if self.form and self.form.Icon then
+        self.trayIcon.Icon = self.form.Icon
+    end
+
     self.popupMenu = createPopupMenu(self.form)
 
     local menuShow = createMenuItem(self.popupMenu)
@@ -200,8 +204,16 @@ function FormManager:loadCurrentSettings()
         self.components.edtTempPath.Text = settings.tempJsonPath
     end
 
-    if _G.DEV_PATH and self.components.edtDevPath then
-        self.components.edtDevPath.Text = _G.DEV_PATH
+    if self.components.edtDevPath then
+        if _G.DEV_PATH then
+            self.components.edtDevPath.Text = _G.DEV_PATH
+        else
+            self.components.edtDevPath.Text = "Production Mode (Embedded)"
+            self.components.edtDevPath.Enabled = false
+            if self.components.btnBrowseDev then
+                self.components.btnBrowseDev.Enabled = false
+            end
+        end
     end
 
     if self.components.lblStatus then

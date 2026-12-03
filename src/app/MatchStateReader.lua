@@ -78,8 +78,16 @@ function MatchStateReader:getMenuBackground()
 end
 
 function MatchStateReader:isMatchActiveForKickoff()
-    local totalPartido = 162000 / self.timeScaleFactor
-    return self.engineClockState == 1 and self.matchTimer < totalPartido and self.matchTimer > 0
+    if self.engineClockState ~= 1 then
+        return false
+    end
+
+    if not self.timeScaleFactor or self.timeScaleFactor == 0 or not self.matchTimer then
+        return false
+    end
+
+    local totalMatchDuration = 162000 / self.timeScaleFactor
+    return self.matchTimer > 0 and self.matchTimer < totalMatchDuration
 end
 
 function MatchStateReader:getMatchInterval()

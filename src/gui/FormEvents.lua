@@ -2,7 +2,8 @@ local Console = _G.Classes.Console
 local ConsoleCommands = _G.Classes.ConsoleCommands
 local ConnectorCentral = _G.Classes.ConnectorCentral
 local FormManagerJsonViewer = _G.Classes.FormManagerJsonViewer
-local json = require("json")
+local Json = _G.Classes.Json
+
 local FormEvents = {}
 
 function FormEvents.onCmbMethodChange(formManager)
@@ -44,10 +45,9 @@ function FormEvents.onEdtCommandInputKeyPress(formManager, key)
 
         formManager.components.edtCommandInput.Text = ""
         formManager.components.cmbCommands.setItemIndex(0)
-        return nil -- Evita el sonido "ding" de Windows al pulsar Enter
+        return nil
     end
 
-    -- ¡Indispensable! Devuelve la tecla para que el TextBox la escriba
     return key
 end
 
@@ -106,6 +106,11 @@ function FormEvents.onFormClose(formManager)
         formManager.isChecking = false
         formManager.allowClose = false
 
+        if not _G.DEV_PATH then
+            ---@diagnostic disable-next-line: undefined-global
+            closeCE()
+        end
+
         return caFree
     end
 end
@@ -124,7 +129,7 @@ function FormEvents.viewData(command, data)
     local payload = {
         data = data
     }
-    local jsonString = json.encode(payload)
+    local jsonString = Json.encode(payload)
 
     FormManagerJsonViewer:loadJsonString(jsonString, command)
     FormManagerJsonViewer.form:show()

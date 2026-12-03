@@ -1,5 +1,5 @@
 local Console = _G.Classes.Console
-local json = require("json")
+local Json = _G.Classes.Json
 
 local FormEventsJsonViewer = {}
 
@@ -27,7 +27,7 @@ function FormEventsJsonViewer.onBtnParseClick(frmJsonViewer, command, directLuaS
     local jsonString = directLuaString or "{}"
     ---@diagnostic disable-next-line: undefined-global
     createThread(function(thread)
-        local success, parsedTable = pcall(json.decode, jsonString)
+        local success, parsedTable = pcall(Json.decode, jsonString)
 
         thread.synchronize(function()
             components.treeView.beginUpdate()

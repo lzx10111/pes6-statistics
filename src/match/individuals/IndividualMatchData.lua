@@ -1,6 +1,10 @@
 local Data = _G.Classes.Data
 local TeamIndividualMatchDataList = _G.Classes.TeamIndividualMatchDataList
-local IndividualMatchData = {}
+
+local IndividualMatchData = {
+    home = {},
+    away = {}
+}
 IndividualMatchData.__index = IndividualMatchData
 
 setmetatable(IndividualMatchData, { __index = Data })

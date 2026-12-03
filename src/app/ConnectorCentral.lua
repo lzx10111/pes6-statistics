@@ -1,3 +1,5 @@
+local Json = _G.Classes.Json
+
 local ConnectorCentral = {
     settings = {
         currentMethod = "TEMP_JSON",
@@ -48,12 +50,11 @@ local function transmitBySharedMemory(jsonString)
 end
 
 function ConnectorCentral:send(dataType, dataContent)
-    local json = require("json")
     local payload = {
         type = dataType,
         data = dataContent
     }
-    local jsonString = json.encode(payload)
+    local jsonString = Json.encode(payload)
     local method = self.settings.currentMethod
 
     if method == "SOCKET" then

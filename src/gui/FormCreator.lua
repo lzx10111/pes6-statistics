@@ -9,6 +9,20 @@ function FormCreator:build()
     frmConfig.Position = "poScreenCenter"
     frmConfig.BorderStyle = "bsSingle"
 
+    -- Load Embedded Icon
+    local iconFile = findTableFile("app_icon.ico")
+    if iconFile then
+        local iconObj = createIcon()
+        iconObj.loadFromStream(iconFile.getData())
+        frmConfig.Icon = iconObj
+
+        ---@diagnostic disable-next-line: undefined-global
+        local app = getApplication()
+        if app then
+            app.Icon = iconObj
+        end
+    end
+
     -- Core Layout Constraints
     local leftMargin = 25
     local topMargin  = 25

@@ -12,7 +12,6 @@ function MatchSummaryTeamStats:new(o)
 end
 
 function MatchSummaryTeamStats:setData()
-    self.teamName = self:getTeamName()
     self.goalsFirstHalf = self:getGoalsFirstHalf()
     self.goalsSecondHalf = self:getGoalsSecondHalf()
     self.goalsFirstExtraTime = self:getGoalsFirstExtraTime()
@@ -110,12 +109,6 @@ function MatchSummaryTeamStats:getBallPossession()
     else
         return 0
     end
-end
-
-function MatchSummaryTeamStats:getTeamName()
-    local address = self.address:addOffsetToAddress(17)
-
-    return readString(address, 100)
 end
 
 return MatchSummaryTeamStats

@@ -11,14 +11,6 @@ function Address:new(o)
 end
 
 function Address:create(baseAddress, offsets, typeValues, addValue)
-    -- Si viene con nombre de módulo (ej. "pes6.exe+CD31F0"), lo convertimos a hex puro una sola vez
-    if type(baseAddress) == "string" and baseAddress:find("+") then
-        local resolved = getAddress(baseAddress)
-        if resolved then
-            baseAddress = string.format("%X", resolved)
-        end
-    end
-
     local isPointer = type(addValue) == "table"
 
     local addrObj = self:new({

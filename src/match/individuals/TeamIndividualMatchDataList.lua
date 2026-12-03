@@ -17,7 +17,7 @@ end
 
 function TeamIndividualMatchDataList:setData()
     Substitutions:setData()
-    self.startingLineup    = self:getStartingLineup()
+
     self.playersMatchStats = self:getPlayersMatchStats()
 end
 
@@ -27,25 +27,6 @@ end
 
 function TeamIndividualMatchDataList:ignoredFields()
     return { "address" }
-end
-
-function TeamIndividualMatchDataList:getStartingLineup()
-    local subsBaseAddress = nil
-
-    if self.side == "home" and Substitutions.home and Substitutions.home.listAddress then
-        subsBaseAddress = Substitutions.home.listAddress.address
-    elseif self.side == "away" and Substitutions.away and Substitutions.away.listAddress then
-        subsBaseAddress = Substitutions.away.listAddress.address
-    end
-
-    if not subsBaseAddress then
-        return {}
-    end
-
-    -- En memoria de PES 6, la alineacion titular (11 bytes) esta exactamente 75 bytes (-0x4B)
-    -- antes de listAddress de cada equipo (03BE1632 - 0x4B = 03BE15E7; 03BE16BD - 0x4B = 03BE1672)
-    local lineupAddress = Address.add(subsBaseAddress, -75)
-    return self:getArrayFromAddress(lineupAddress, 11, 1, 1)
 end
 
 function TeamIndividualMatchDataList:getPlayersMatchStats()

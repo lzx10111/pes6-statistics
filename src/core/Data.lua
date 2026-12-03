@@ -1,4 +1,6 @@
 local ByteDecoder = _G.Classes.ByteDecoder
+local Json = _G.Classes.Json
+
 local Data = {}
 Data.__index = Data
 
@@ -77,9 +79,8 @@ local function formatJsonPretty(str)
 end
 
 function Data:toJson(pretty)
-    local json = require("json")
     local cleanTable = self:toTable()
-    local jsonString = json.encode(cleanTable)
+    local jsonString = Json.encode(cleanTable)
 
     if pretty then
         return formatJsonPretty(jsonString)

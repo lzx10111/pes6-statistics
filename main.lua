@@ -90,7 +90,6 @@ local function resolveLoadOrder()
 
     local function visit(className)
         if tempVisited[className] then
-            print("⚠️ Dependencia cíclica potencial detectada en: " .. className)
             return
         end
 
@@ -122,7 +121,6 @@ end
 local function loadOrderedClass(className)
     if _G.Classes[className] then return _G.Classes[className] end
 
-    -- 🔍 AGREGA ESTA LÍNEA AQUÍ PARA PILLAR AL CULPABLE:
     print("👉 Intentando cargar archivo físico de: " .. tostring(className))
 
     local absolutePath = classPathMap[className]
@@ -157,12 +155,14 @@ local function initializeProject()
         return
     end
 
-    -- 📋 AQUÍ SE IMPRIME EL ORDEN DE CARGA CALCULADO:
-    print("--- ORDEN DE CARGA DETECTADO ---")
+    print("--- COPIA ESTO EN TU LOAD_ORDER DE MAIN_PROD.LUA ---")
+    print("local LOAD_ORDER = {")
     for index, className in ipairs(loadOrder) do
-        print(string.format("[%d] %s", index, className))
+        local comma = (index < #loadOrder) and "," or ""
+        print(string.format('    "%s"%s', className, comma))
     end
-    print("---------------------------------")
+    print("}")
+    print("----------------------------------------------------")
 
     for _, className in ipairs(loadOrder) do
         loadOrderedClass(className)
